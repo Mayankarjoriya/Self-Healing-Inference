@@ -1,0 +1,20 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments (if you test locally without Docker)
+venv/
+.venv/
+env/
+
+# Environment variables (Never push secrets or API keys!)
+.env
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Code Editor configurations (VS Code, PyCharm, etc.)
+.vscode/
+.idea/
