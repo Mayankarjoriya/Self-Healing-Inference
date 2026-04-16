@@ -1,14 +1,28 @@
-version: '3.8'
-
 services:
-  # AI Inference Nodes (Multiple instances)
-  ai-node:
+  ai-node-1:
     build: .
-    deploy:
-      replicas: 3  # Yeh banata hai isse 'Distributed'
-    restart: always  # Yeh hai 'Self-Healing' (Agar crash hua toh restart ho jayega)
+    env_file:
+      - .env
+    environment:
+      - SERVER_ID=Server-1
+    restart: always
 
-  # Load Balancer (Nginx) jo traffic distribute karega
+  ai-node-2:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - SERVER_ID=Server-2
+    restart: always
+
+  ai-node-3:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - SERVER_ID=Server-3
+    restart: always
+
   gateway:
     image: nginx:latest
     volumes:
@@ -16,4 +30,6 @@ services:
     ports:
       - "80:80"
     depends_on:
-      - ai-node
+      - ai-node-1
+      - ai-node-2
+      - ai-node-3
